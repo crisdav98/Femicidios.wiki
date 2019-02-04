@@ -34,3 +34,82 @@ _Victima_ = Hace referencia al tipo de la etiqueta(Como decir por ejemplo INT)
 
 _{nombre:'',edad:''}_ = Entre comillas se escriben los atributos que va a tener nuestra etiqueta, primer valor el nombre del atributo ':' segundo valor entre comillas simples el contenido del atributo.
 
+De esta manera se crean los nodos, consiguiente realizamos las relaciones entre nodos de la siguiente manera:
+
+** REATE(NombreVict)-[:Asesinada_por]->(NombreAgresor) **
+
+-Donde nombreVict y NombreAgresor son etiquetas
+-Entre corchetes seguido por ":" se escribe el peso de la relación.
+
+Para un ejemplo más completo tenemos el siguiente código:
+
+_CREATE(NombreVictima:Victima{nombre:'Jennyfer',apellido:'Sánchez Flores',edad:'25',nacionalidad:'mexicana',ocupacion:'Vigilante de estación'})_
+
+_CREATE(NombreAgresor:Agresor{nombre:'José Francisco',apellido:'',edad:'26',nacionalidad:'mexicana',ocupacion:''})_
+
+_CREATE(TipoRelacion:Relacion{tipo:'Ex-pareja',tiempo:'8años',agresionPrevia:'Maltrato Físico y psicológico'})_
+
+_CREATE(EstaAgre:EstadoAgresor{estado:'Prisión Preventiva',sentencia:''})_
+
+_CREATE(Causa:CausaMuerte{causa:'Degollada'})_
+
+_CREATE(Circuns:Circunstancia{descripcion:'El hombre ingresó a la estación cuando está estaba apunto de cerrar, y comenzó a forzejear con la mujer'})_
+
+_CREATE(Arma: ArmaFem{nombre:'Tapa de inodoro'})_
+
+_CREATE(Lugar:LugarFem{direccion:'Colonia San Cristóbal'})_
+
+_CREATE(Fecha:FechaFem{fecha:'15-09-2018'})_
+
+_CREATE(Hora:HoraFem{hora:'02:00'})_
+
+_CREATE(NombreDepart:Departamento{nombre:'Estado de México'})_
+
+_CREATE(NombreMuni:Municipio{nombre:'Ecatepec'})_
+
+_CREATE(NombrePais:Pais{nombre:'México'})_
+
+// CODIGO PARA RELACIONES ENTRE NODOS
+
+_CREATE(NombreVictima)-[:victima_de]->(NombreAgresor)_
+
+_CREATE(NombreAgresor)-[:se_Encuentra]->(EstaAgre)_
+
+_CREATE(NombreVictima)-[:es]->(TipoRelacion)_
+
+_CREATE(TipoRelacion)-[:de]->(NombreAgresor)_
+
+_CREATE(NombreVictima)-[:causa_muerte]->(Causa)_
+
+_CREATE(Causa)-[:con]->(Arma)_
+
+_CREATE(Causa)-[:Circunstancia]->(Circuns)_
+
+_CREATE(Lugar)-[:asesinada]->(NombreVictima)_
+
+_CREATE(Lugar)-[:en]->(Fecha)_
+
+_CREATE(Fecha)-[:hora]->(Hora)_
+
+_CREATE(Lugar)-[:está_en]->(NombreMuni)_
+
+_CREATE(NombreMuni)-[:dentro_de]->(NombreDepart)_
+
+_CREATE(NombreDepart)-[:en]->(NombrePais)_
+Al ejecutar este código nos devuelve el siguiente grafo:
+![Ejemplo de Grafo](https://imagizer.imageshack.com/v2/597x388q90/922/Wb4MZ6.png)
+
+Como se había explicado anterormente vamos a escoger 10 femicidios para representarlos mediante nodos desglosando dichos datos. Para ello aplicamos el siguiente código:
+![](https://imagizer.imageshack.com/v2/781x435q90/922/CSSUGW.png)
+![](https://imagizer.imageshack.com/v2/512x388q90/923/x2f3B8.png)
+![](https://imagizer.imageshack.com/v2/616x388q90/924/YZglvE.png)
+![](https://imagizer.imageshack.com/v2/572x388q90/923/fmOA9s.png)
+![](https://imagizer.imageshack.com/v2/781x401q90/924/S8GsEg.png)
+![](https://imagizer.imageshack.com/v2/506x388q90/924/V9xaiZ.png)
+![](https://imagizer.imageshack.com/v2/781x382q90/921/qxrGmR.png)
+
+**El resultado de este código es el siguiente:**
+
+![](https://imagizer.imageshack.com/v2/522x388q90/924/hVXP0S.png)
+
+Para entender mejor el grafo podemos ver que como nodo Padre tenemos el Pais de México en color Verde del cual derivan 4 departamentos que están en color azul oscuro, al rededor del Nodo de México, de los departamentos se derivan los municipios de color amarillo con letas blanca. De color Morado oscuro tenemos las direcciones donde ocurrieron los femicidios que están unidos al municipio de ellos se desprende la victima de color celeste, de color verde las fechas, al nodo de fechas se unen varias direcciones ya que el mismo día en diferentes direcciones ocurrió un femicidio. De color rojo tenemos la causa de la meurte que tiene el mismo sistema que fecha, varias victimas han sido asesinadas de las misma manera. Por ejemplo Asfixiadas. 
