@@ -19,6 +19,10 @@ A continuación usamos workbench para diseñar nuestra base de datos relacional 
 Como se puede observar tenemos una tabla "femicidio" la cual tienen la fecha en la que ocurrió, el hecho, causa de la muerte, hora de la muerte, Testigo del femicidio, un idArma que sirve como clave foránea para relacionar dicha tabla con la tabla "Armas" que la generamos como un tipo catálogo, y un idLugar que también sirve como clave foránea para relacionar la tabla "Femicidio" con la tabla "lugar", esta tabla está compuesta por una dirección, y un idMunicipio que la relaciona con la tabla "Municipio" y esta relacionada con la tabla "Departamento" que a su vez está relacionada con la tabla "País", ya un femicidio ocurre en una dirección dentro de un municipio que es parte de un departamento que pertenece a un país. Tamnién tenemos una tabla intermedia llamada "Relacion_Fem" que une varias tablas: "Victima" - "Agresor" ya que un agresor puede tener varias victimas y una víctima puede tener varios agresores, además está relacionada con la tabla "Femicidio", "RelacionVict-Agre" y "Agresion_Previa", ya que de esta manera se nos facilita la consulta de datos y evitamos tener datos redundantes en nuestra base de datos.
 
 Workbench nos crea automáticamente el script de nuestra base de datos basandose en el modelo diseñado. Después ingresamos los datos que teníamos en el documento compartido en nuestra base de datos mediante inserts.
+Y de esta manera acabamos nuestra base relacional.
+
+## Base de datos no relacional
+# Neo4j
 
 
 
