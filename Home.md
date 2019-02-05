@@ -96,7 +96,9 @@ _CREATE(Lugar)-[:está_en]->(NombreMuni)_
 _CREATE(NombreMuni)-[:dentro_de]->(NombreDepart)_
 
 _CREATE(NombreDepart)-[:en]->(NombrePais)_
+
 Al ejecutar este código nos devuelve el siguiente grafo:
+
 ![Ejemplo de Grafo](https://imagizer.imageshack.com/v2/597x388q90/922/Wb4MZ6.png)
 
 Como se había explicado anterormente vamos a escoger 10 femicidios para representarlos mediante nodos desglosando dichos datos. Para ello aplicamos el siguiente código:
