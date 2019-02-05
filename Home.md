@@ -115,4 +115,26 @@ Como se había explicado anterormente vamos a escoger 10 femicidios para represe
 ![](https://imagizer.imageshack.com/v2/522x388q90/924/hVXP0S.png)
 
 Para entender mejor el grafo podemos ver que como nodo Padre tenemos el Pais de México en color Verde del cual derivan 4 departamentos que están en color azul oscuro, al rededor del Nodo de México, de los departamentos se derivan los municipios de color amarillo con letas blanca. De color Morado oscuro tenemos las direcciones donde ocurrieron los femicidios que están unidos al municipio de ellos se desprende la victima de color celeste, de color verde las fechas, al nodo de fechas se unen varias direcciones ya que el mismo día en diferentes direcciones ocurrió un femicidio. De color rojo tenemos la causa de la meurte que tiene el mismo sistema que fecha, varias victimas han sido asesinadas de las misma manera. Por ejemplo Asfixiadas.
+
 ### MongoDB 
+
+Es un sistema de base de datos NoSQL el cual guarda datos BSON.  En nuestro proyeccto nso hemos apoyado en la herramienta mongoDB  Compass permite realizar algunas queries de manera visual a base de clics de ratón sin necesidad de saber la sintaxis del CRUD de MongoDB. 
+Dentro de mongoDB Compass creamos 10 documentos para representar los 10 femicidios que representamos en Neo4j que explicamos anteriormente. Como se puede ver en la siguiente imágen así aparecen los documentos creados:
+
+![](https://imagizer.imageshack.com/v2/781x403q90/924/efCi5Y.png)
+
+Para la creación de documentos, para representar un femicidio, simplemente le damos click en _"Insert Document"_ y apartir de ahí empezamos a crear los atributos de nuestro documento, en los cuales nos basamos en el diseño E-R que habíamos creado en nuestra base Relacional, es decir nuestra tabla intermedia donde se relacionan la mayoría de las tablas la representamos en MongoDB Compass de la siguiente manera:
+
+![](https://imagizer.imageshack.com/v2/348x388q90/921/e3GtDT.png)
+
+Donde trabajamos con Objetos que están compuestos por atributos y otros objectos como se observa en agreasor que tiene diferentes atributos como: Nombre, Apellido, edad, Nacionalidad, Ocupacion y por otro Objeto, "EstadoAgresor" que esta compuesta por una situación. En los atributos que no tenemos datos los dejamos vacíos.
+Además tenemos la oportunidad de visualizar los docuemntos en forma de lista como en la primera imágen de esta sección, pero también nos da la oportunidad de visulaizar los documentos en forma de tablas como pordemos ver a continuación:
+
+![](https://imagizer.imageshack.com/v2/781x275q90/921/EsmRov.png)
+
+En esta aprte cuando se presentan visualizados en forma de tablas, al lado de cada nombre de los objetos podemos extenderlo para ver los atributos que tienen y sus datos, como por ejemplo lo hicimos con el objecto _femicidio_  mostrandonos lo siguiente:
+
+![](https://imagizer.imageshack.com/v2/781x248q90/921/uvjRPP.png)
+
+
+Con esto terminamos de representar los 10 femicidios en nuestras basess NoSQL. Explicando de manera detallada como realziamos el proceso para representar los datos. 
